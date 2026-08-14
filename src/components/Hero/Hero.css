@@ -1,0 +1,166 @@
+.hero {
+  position: relative;
+  min-height: min(94vh, 940px);
+  display: flex;
+  align-items: center;
+  background: var(--color-ink);
+  color: var(--color-text-on-dark);
+  overflow: hidden;
+  padding-block: var(--space-2xl);
+}
+
+/* ---- Full-bleed atmospheric photo ground ---- */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 28%; /* hold Rob (right of frame) in view */
+  filter: grayscale(0.25) contrast(1.06) brightness(0.82) saturate(0.92);
+  transform-origin: 65% 40%;
+  animation: hero-zoom 22s ease-in-out infinite alternate;
+}
+
+/* Dark-to-gold scrim: opaque near-black on the left for legible type, a warm
+   gold glow behind the subject on the right, grounding fade to black at the
+   bottom into the stats bar, and a top fade for the navbar. */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58% 54% at 79% 44%, rgba(217, 165, 33, 0.17), transparent 62%),
+    linear-gradient(
+      100deg,
+      #0b0b0c 0%,
+      rgba(11, 11, 12, 0.88) 32%,
+      rgba(11, 11, 12, 0.46) 60%,
+      rgba(11, 11, 12, 0.74) 100%
+    ),
+    linear-gradient(to top, #0b0b0c 3%, transparent 46%),
+    linear-gradient(to bottom, rgba(11, 11, 12, 0.78) 0%, transparent 20%);
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+/* ---- Copy over the photo ---- */
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.hero__copy {
+  max-width: 60ch;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--gold-hi);
+  margin-bottom: var(--space-md);
+}
+
+.hero__eyebrow::before {
+  content: "";
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.hero__headline {
+  font-size: var(--size-display-xl);
+  max-width: 16ch;
+  text-shadow: 0 2px 34px rgba(0, 0, 0, 0.55);
+}
+
+.hero__subheadline {
+  font-size: var(--size-body-lg);
+  color: var(--color-text-on-dark);
+  opacity: 0.86;
+  max-width: 44ch;
+  margin-top: var(--space-md);
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6);
+}
+
+.hero__cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.hero__cta {
+  margin-top: 0;
+}
+
+/* ---- Entrance ---- */
+.hero__eyebrow,
+.hero__headline,
+.hero__subheadline,
+.hero__cta-group {
+  animation: hero-fade-up 0.9s var(--ease-standard) both;
+}
+
+.hero__headline {
+  animation-delay: 0.08s;
+}
+
+.hero__subheadline {
+  animation-delay: 0.2s;
+}
+
+.hero__cta-group {
+  animation-delay: 0.32s;
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .hero__headline,
+  .hero__subheadline,
+  .hero__cta-group,
+  .hero__bg-img {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: min(88vh, 760px);
+  }
+
+  .hero__bg-img {
+    object-position: 66% 24%;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero__cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

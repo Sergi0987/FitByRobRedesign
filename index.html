@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Fit By Rob | Personal Training for Strength, Endurance & Nutrition</title>
+    <meta
+      name="description"
+      content="Personal training with Rob: build strength, endurance, and confidence with a program built around your goals. Strength training, conditioning, nutrition guidance, and custom coaching."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fit By Rob | Personal Training" />
+    <meta
+      property="og:description"
+      content="Build strength, endurance, and confidence with personal training built around your goals."
+    />
+    <meta property="og:image" content="https://fitbyrobroche.com/favicon.png" />
+    <meta property="og:url" content="https://fitbyrobroche.com" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Fit By Rob | Personal Training" />
+    <meta
+      name="twitter:description"
+      content="Build strength, endurance, and confidence with personal training built around your goals."
+    />
+    <meta name="twitter:image" content="https://fitbyrobroche.com/favicon.png" />
+  </head>
+  <body>
+    <!--
+      IMPECCABLE DIRECTION CONTRACT — "Iron & Gold" (seed key: e66101a5 · form A/idx7 · code-led)
+      THESIS: A local strength coach rendered as the competition gym floor itself — near-black iron
+        and machined gold — refusing the generic "premium blue SaaS" template the old site defaulted to.
+      OWN-WORLD: Rubber-mat near-black grounds (#0b0b0c), one machined-gold accent (#d9a521) from the RR
+        logo, chalk-white text, heavy condensed Anton display in caps, Archivo body, mono equipment labels.
+        Rhythm from elevation + scale, never light/dark alternation. Gold is structural (rules, plate rings,
+        numerals), not decorative sprinkle.
+      STORY: Visitor sees a coach who trains real people locally and online, understands it's grounded and
+        not hype, and books a first session (form) or starts online (Kahunas).
+      FIRST VIEWPORT: Full-bleed black hero; oversized Anton headline dominating the left at plate scale;
+        gold eyebrow + kicker rule; two actions (solid-gold "Book Your First Session" primary, gold-outline
+        "Start Training Online"); Rob photo framed hard-right with a gold corner register. Primary action visible.
+      FORM: Long-scroll Persuade landing; grounded direction #7 of the ordered list; seed key e66101a5.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+    -->
+
+    <!--
+      Netlify Forms detection. Netlify's build bot scans the deployed HTML for
+      a static form to register; the real, interactive form is rendered by
+      React and posts to this "contact" form. Keep the field names in sync
+      with src/components/ContactForm/ContactForm.jsx.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="subject" />
+      <input type="text" name="fullName" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="fitnessGoal" />
+      <input type="text" name="trainingType" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
