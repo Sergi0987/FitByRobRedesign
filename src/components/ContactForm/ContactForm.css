@@ -5,13 +5,14 @@
 
 .contact__inner {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-columns: 0.85fr 1.15fr;
   gap: var(--space-2xl);
+  align-items: start;
 }
 
-.contact__eyebrow {
-  color: var(--color-brass);
-  margin-bottom: var(--space-xs);
+.contact__intro {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-xl));
 }
 
 .contact__heading {
@@ -20,9 +21,46 @@
 }
 
 .contact__subheading {
-  color: var(--color-text-on-dark-muted);
+  color: var(--color-text-on-dark);
+  opacity: 0.76;
   font-size: var(--size-body-lg);
   max-width: 40ch;
+}
+
+/* Secondary path for visitors who'd rather self-serve online */
+.contact__alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border-gold);
+  max-width: 40ch;
+}
+
+.contact__alt-label {
+  font-family: var(--font-mono);
+  font-size: var(--size-body-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-on-dark-muted);
+}
+
+.contact__alt-link {
+  font-family: var(--font-mono);
+  font-size: var(--size-body-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--gold-hi);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border-gold);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.contact__alt-link:hover {
+  border-bottom-color: var(--gold);
 }
 
 .contact__details {
@@ -52,12 +90,13 @@
 
 .contact-form {
   background: var(--color-ink-raised);
-  border: 1px solid var(--color-border-on-dark);
+  border: 1px solid var(--color-border-gold);
   border-radius: var(--radius-lg);
-  padding: var(--space-lg);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .contact-form__row {
@@ -83,26 +122,68 @@
   font-size: var(--size-body-sm);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--color-text-on-dark-muted);
+  color: var(--gold);
+  font-weight: 600;
 }
 
+/* Underline fields: no boxes, just a gold rule that lights on focus. */
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
   font-family: var(--font-body);
-  font-size: var(--size-body-md);
+  font-size: var(--size-body-lg);
   color: var(--color-text-on-dark);
-  background: var(--color-ink);
-  border: 1px solid var(--color-border-on-dark);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 0.9rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid rgba(244, 242, 236, 0.18);
+  border-radius: 0;
+  padding: 0.7rem 0.15rem;
   transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+/* Native select needs its own chevron once the box is gone */
+.contact-form select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+    linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position: calc(100% - 12px) calc(50% + 2px),
+    calc(100% - 6px) calc(50% + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: var(--space-lg);
+  cursor: pointer;
+}
+
+.contact-form option {
+  background: var(--color-ink-raised);
+  color: var(--color-text-on-dark);
+}
+
+/* 0.35 alpha measured 3.0:1 against the panel — below the 4.5:1 floor */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(244, 242, 236, 0.58);
+}
+
+.contact-form input:hover,
+.contact-form select:hover,
+.contact-form textarea:hover {
+  border-bottom-color: rgba(217, 165, 33, 0.5);
 }
 
 .contact-form input:focus,
 .contact-form select:focus,
 .contact-form textarea:focus {
-  border-color: var(--color-sapphire);
+  border-bottom-color: var(--gold);
+  outline: none;
+}
+
+/* Keyboard users still get a clearly visible focus ring */
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 4px;
 }
 
 .contact-form input[aria-invalid="true"],
@@ -146,6 +227,11 @@
 @media (max-width: 900px) {
   .contact__inner {
     grid-template-columns: 1fr;
+  }
+
+  /* Single column: un-pin the intro, or it sits over the form as it scrolls */
+  .contact__intro {
+    position: static;
   }
 }
 

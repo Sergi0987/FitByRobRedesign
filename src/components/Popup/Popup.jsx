@@ -47,7 +47,7 @@ export default function Popup() {
         <button type="button" className="popup-close" onClick={close} aria-label="Close">
           &times;
         </button>
-        <p className="eyebrow popup-eyebrow">Announcement</p>
+        <div className="section-mark" aria-hidden="true" />
         <h2 id="popup-heading" className="popup-heading">
           {announcement.heading}
         </h2>

@@ -17,7 +17,7 @@ export default function About() {
 
       <div className="container about__inner">
         <div className="about__content">
-          <p className="eyebrow about__eyebrow">Meet Your Trainer</p>
+          <div className="section-mark" aria-hidden="true" />
           <h2 className="about__heading">{about.heading}</h2>
 
           {about.bio.map((paragraph, index) => (

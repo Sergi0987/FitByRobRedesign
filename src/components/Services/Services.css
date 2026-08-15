@@ -7,65 +7,151 @@
   max-width: 46ch;
 }
 
-.services__eyebrow {
-  color: var(--color-sapphire-dark);
-  margin-bottom: var(--space-xs);
-}
-
 .services__heading {
   font-size: var(--size-display-lg);
 }
 
-.services__grid {
+/* ---- Expanding panels ---- */
+.services__list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-md);
+  gap: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.service-card {
-  background: var(--color-platinum-raised);
-  border: 1px solid var(--color-border-on-light);
+.service-panel {
+  background: var(--color-ink-raised);
+  border: 1px solid var(--color-border-on-dark);
   border-radius: var(--radius-md);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--duration-base) var(--ease-standard),
-    box-shadow var(--duration-base) var(--ease-standard);
+  overflow: hidden;
+  transition: border-color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard);
 }
 
-.service-card:hover,
-.service-card.is-active {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: var(--shadow-card-hover);
-  border-color: var(--color-sapphire);
+.service-panel:hover {
+  border-color: rgba(217, 165, 33, 0.4);
 }
 
-.service-card__label {
-  display: block;
+.service-panel.is-open {
+  border-color: var(--gold);
+  background: rgba(217, 165, 33, 0.05);
+}
+
+.service-panel__heading {
+  margin: 0;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+.service-panel__trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.service-panel__index {
   font-family: var(--font-mono);
   font-size: var(--size-body-sm);
-  color: var(--color-brass-dark);
-  font-weight: 600;
-  margin-bottom: var(--space-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  color: var(--gold);
 }
 
-.service-card__title {
-  font-size: 1.35rem;
-  margin-bottom: var(--space-xs);
+.service-panel__title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  font-size: clamp(1.25rem, 2vw, 1.9rem);
+  color: var(--chalk);
 }
 
-.service-card__description {
-  color: var(--color-text-on-light-muted);
+/* Plus that rotates into a close mark when the panel opens */
+.service-panel__icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.service-panel__icon::before,
+.service-panel__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  background: var(--gold);
+  transform: translate(-50%, -50%);
+}
+
+.service-panel__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.service-panel.is-open .service-panel__icon {
+  transform: rotate(135deg);
+}
+
+/* Height animation via grid-template-rows keeps it off the layout-thrash path */
+.service-panel__content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-base) var(--ease-standard);
+}
+
+.service-panel.is-open .service-panel__content {
+  grid-template-rows: 1fr;
+}
+
+.service-panel__inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.service-panel__description {
+  margin: 0;
+  padding: 0 var(--space-lg) var(--space-lg);
+  color: var(--color-text-on-dark);
+  opacity: 0;
   font-size: var(--size-body-md);
+  max-width: 60ch;
+  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
-@media (max-width: 960px) {
-  .services__grid {
-    grid-template-columns: repeat(2, 1fr);
+.service-panel.is-open .service-panel__description {
+  opacity: 0.78;
+  transition-delay: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-panel__content,
+  .service-panel__icon,
+  .service-panel__description {
+    transition: none;
   }
 }
 
 @media (max-width: 620px) {
-  .services__grid {
-    grid-template-columns: 1fr;
+  .service-panel__trigger {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-md);
+  }
+
+  .service-panel__description {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
   }
 }

@@ -6,8 +6,8 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-md);
-  background: rgba(15, 17, 20, 0.72);
-  backdrop-filter: blur(4px);
+  background: rgba(6, 6, 7, 0.82);
+  backdrop-filter: blur(6px);
   animation: popup-fade-in var(--duration-base) var(--ease-standard) both;
 }
 
@@ -15,11 +15,12 @@
   position: relative;
   max-width: 440px;
   width: 100%;
-  background: var(--color-platinum-raised);
-  color: var(--color-text-on-light);
+  background: var(--color-ink-raised);
+  color: var(--color-text-on-dark);
+  border: 1px solid var(--gold);
   border-radius: var(--radius-lg);
   padding: var(--space-xl) var(--space-lg) var(--space-lg);
-  box-shadow: var(--shadow-card-hover);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.9), var(--glow-gold);
   animation: popup-rise var(--duration-base) var(--ease-standard) both;
 }
 
@@ -31,7 +32,7 @@
   height: 32px;
   border: none;
   background: transparent;
-  color: var(--color-text-on-light-muted);
+  color: var(--color-text-on-dark-muted);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
@@ -39,12 +40,7 @@
 }
 
 .popup-close:hover {
-  color: var(--color-text-on-light);
-}
-
-.popup-eyebrow {
-  color: var(--color-sapphire-dark);
-  margin-bottom: var(--space-xs);
+  color: var(--gold);
 }
 
 .popup-heading {
@@ -53,7 +49,8 @@
 }
 
 .popup-message {
-  color: var(--color-text-on-light-muted);
+  color: var(--color-text-on-dark);
+  opacity: 0.8;
   font-size: var(--size-body-md);
   margin-bottom: var(--space-md);
 }

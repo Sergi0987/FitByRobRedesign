@@ -19,18 +19,24 @@
   gap: var(--space-2xs);
 }
 
-.stat__value {
-  font-family: var(--font-display);
-  font-size: var(--size-display-md);
-  color: var(--color-sapphire);
-  line-height: 1;
+/* Facts, not metrics: label first in small gold mono, then the value at
+   reading scale. Deliberately not numeral-scale, since only some of these
+   are numbers and feature copy in a numeral's costume reads as fake data. */
+.stat__label {
+  order: -1;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
-.stat__label {
-  font-family: var(--font-mono);
-  font-size: var(--size-body-sm);
-  letter-spacing: var(--tracking-wide);
+.stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
   text-transform: uppercase;
-  color: var(--color-text-on-light-muted);
+  letter-spacing: 0.01em;
+  color: var(--chalk);
+  line-height: 1.05;
 }
 

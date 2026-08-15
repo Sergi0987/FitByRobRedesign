@@ -5,16 +5,16 @@
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  background: rgba(27, 30, 34, 0.85);
-  backdrop-filter: blur(10px);
+  background: rgba(11, 11, 12, 0.72);
+  backdrop-filter: blur(14px) saturate(1.1);
   border-bottom: 1px solid transparent;
   transition: border-color var(--duration-base) var(--ease-standard),
     background-color var(--duration-base) var(--ease-standard);
 }
 
 .navbar--scrolled {
-  border-bottom-color: var(--color-border-on-dark);
-  background: rgba(27, 30, 34, 0.96);
+  border-bottom-color: var(--color-border-gold);
+  background: rgba(11, 11, 12, 0.94);
 }
 
 .navbar__inner {
@@ -100,8 +100,10 @@
 }
 
 .navbar__link {
+  position: relative;
   font-family: var(--font-mono);
   font-size: var(--size-mono-label);
+  font-weight: 600;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--color-text-on-dark-muted);
@@ -109,8 +111,26 @@
   transition: color var(--duration-fast) var(--ease-standard);
 }
 
+/* Gold underscore wipes in on hover */
+.navbar__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
 .navbar__link:hover {
-  color: var(--color-text-on-dark);
+  color: var(--chalk);
+}
+
+.navbar__link:hover::after {
+  transform: scaleX(1);
 }
 
 .navbar__cta {

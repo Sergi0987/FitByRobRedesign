@@ -1,7 +1,16 @@
 {
   "items": [
-    { "value": "10+", "label": "Years Experience" },
-    { "value": "Customized", "label": "Workout Plans" },
-    { "value": "Nutrition", "label": "Support Included" }
+    {
+      "value": "Since 2015",
+      "label": "Coaching Experience"
+    },
+    {
+      "value": "Winter Garden, FL",
+      "label": "Hardcore Fitness"
+    },
+    {
+      "value": "In-Person & Online",
+      "label": "Training Options"
+    }
   ]
 }

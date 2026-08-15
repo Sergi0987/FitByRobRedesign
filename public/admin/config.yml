@@ -31,8 +31,9 @@ collections:
         label: "Hero (top of page)"
         file: "src/data/content/hero.json"
         fields:
-          - { label: "Headline", name: "headline", widget: "string" }
-          - { label: "Subheadline", name: "subheadline", widget: "text" }
+          - { label: "Headline (each sentence becomes its own line)", name: "headline", widget: "string" }
+          # Subheadline field removed: the hero no longer renders body copy, so
+          # editing it here would silently change nothing.
           - { label: "Button label", name: "ctaLabel", widget: "string" }
           - { label: "Button target (leave as #contact)", name: "ctaTarget", widget: "string" }
           - { label: "Photo", name: "image", widget: "image" }
@@ -82,7 +83,8 @@ collections:
             label: "Services"
             widget: "list"
             fields:
-              - { label: "Number label (e.g. 01)", name: "label", widget: "string" }
+              # Number labels removed: they were hardcoded and went out of
+              # sequence whenever services were reordered.
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
 

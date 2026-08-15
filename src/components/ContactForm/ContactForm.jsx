@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { contact, fitnessGoals, trainingTypes } from "../../data/content";
+import { contact, fitnessGoals, trainingTypes, kahunas } from "../../data/content";
 import { validateField, validateAll } from "./validation";
 import "./ContactForm.css";
 
@@ -99,7 +99,7 @@ export default function ContactForm() {
     } catch {
       setStatus("error");
       setStatusMessage(
-        "Something went wrong sending your message. Please try again, or email directly below."
+        "Something went wrong sending your message. Please try again in a moment."
       );
     }
   };
@@ -110,13 +110,24 @@ export default function ContactForm() {
     <section id="contact" className="section contact reveal">
       <div className="container contact__inner">
         <div className="contact__intro">
-          <p className="eyebrow contact__eyebrow">Let's Get Started</p>
+          <div className="section-mark" aria-hidden="true" />
           <h2 className="contact__heading">{contact.heading}</h2>
           <p className="contact__subheading">{contact.subheading}</p>
 
           {/* Direct email/phone intentionally omitted so the inquiry form is
               the single intake path. Rob's details still live in
               contact.json if they ever need to be surfaced again. */}
+          <p className="contact__alt">
+            <span className="contact__alt-label">Rather start online?</span>
+            <a
+              className="contact__alt-link"
+              href={kahunas.href}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              {kahunas.label}
+            </a>
+          </p>
         </div>
 
         <form

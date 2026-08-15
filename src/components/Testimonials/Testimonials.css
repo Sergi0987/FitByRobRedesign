@@ -7,77 +7,224 @@
   margin-bottom: var(--space-xl);
 }
 
-.testimonials__eyebrow {
-  color: var(--color-sapphire-dark);
-  margin-bottom: var(--space-xs);
-}
-
 .testimonials__heading {
   font-size: var(--size-display-lg);
   margin-bottom: var(--space-sm);
 }
 
 .testimonials__subheading {
-  color: var(--color-text-on-light-muted);
+  color: var(--color-text-on-dark);
+  opacity: 0.78;
   font-size: var(--size-body-md);
 }
 
-/* ---- Session photo gallery ---- */
+/* ---- Session picker: stage + thumbnail strip ----
+   Modeled on a fighting-game character select: one large frame with the
+   caption set over it, and a strip of thumbnails that dim and drop back
+   when a sibling is hovered. */
 
-.gallery__grid {
+.sessions {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-md);
-  /* Divider below the gallery is only needed when the testimonials section
-     is visible. Restore these three properties alongside that section. */
-  /* margin-bottom: var(--space-2xl);
-  padding-bottom: var(--space-2xl);
-  border-bottom: 1px solid var(--color-border-on-light); */
 }
 
-.gallery-card {
+/* ---- Stage ---- */
+.sessions__stage {
   position: relative;
-  background: var(--color-platinum-raised);
-  border: 1px solid var(--color-border-on-light);
+  margin: 0;
+  /* 3:2 keeps the contained portrait photos large without a wide letterbox */
+  aspect-ratio: 3 / 2;
   border-radius: var(--radius-md);
-  padding: var(--space-sm);
+  overflow: hidden;
+  background: var(--color-ink);
+  border: 1px solid var(--color-border-gold);
   box-shadow: var(--shadow-card);
+}
+
+/* Frames stack and cross-fade rather than swapping */
+.sessions__frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.sessions__frame.is-active {
+  opacity: 1;
+}
+
+/* Blurred cover layer fills the wide stage behind the photo */
+.sessions__frame-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  filter: blur(34px) brightness(0.4) saturate(0.85);
+  transform: scale(1.18);
+}
+
+/* The photo itself is contained, so the whole frame stays visible */
+.sessions__frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.sessions__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      to top,
+      rgba(11, 11, 12, 0.88) 0%,
+      rgba(11, 11, 12, 0.28) 38%,
+      transparent 62%
+    ),
+    linear-gradient(to right, rgba(11, 11, 12, 0.6), transparent 52%);
+}
+
+.sessions__caption {
+  position: absolute;
+  left: clamp(var(--space-sm), 3vw, var(--space-lg));
+  right: clamp(var(--space-sm), 3vw, var(--space-lg));
+  bottom: clamp(var(--space-sm), 3vw, var(--space-lg));
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.sessions__index {
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 1.4vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.sessions__caption-text {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.98;
+  font-size: clamp(1.4rem, 3.4vw, 3rem);
+  color: var(--chalk);
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.85);
+}
+
+/* ---- Thumbnail strip ---- */
+.sessions__picker {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.sessions__thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sessions__thumb {
+  min-width: 0;
+}
+
+/* Focusable but visually replaced by the label */
+.sessions__radio {
+  position: absolute;
+  appearance: none;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.sessions__label {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid rgba(244, 242, 236, 0.12);
   transition: transform var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
     box-shadow var(--duration-base) var(--ease-standard);
 }
 
-.gallery-card:hover,
-.gallery-card.is-active {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.gallery-card__figure {
-  margin: 0;
-}
-
-.gallery-card__frame {
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
-.gallery-card__photo {
+.sessions__label img {
   display: block;
   width: 100%;
-  transition: transform var(--duration-slow) var(--ease-standard);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: grayscale(0.75) brightness(0.72);
+  transition: filter var(--duration-base) var(--ease-standard);
 }
 
-.gallery-card:hover .gallery-card__photo,
-.gallery-card.is-active .gallery-card__photo {
-  transform: scale(1.06);
+/* Selected */
+.sessions__radio:checked + .sessions__label {
+  border-color: var(--gold);
+  transform: translateY(-6px);
+  box-shadow: var(--glow-gold);
 }
 
-.gallery-card__caption {
-  margin-top: var(--space-sm);
-  font-family: var(--font-mono);
-  font-size: var(--size-body-sm);
-  color: var(--color-text-on-light-muted);
-  text-align: center;
+.sessions__radio:checked + .sessions__label img {
+  filter: grayscale(0) brightness(1);
+}
+
+/* Keyboard focus */
+.sessions__radio:focus-visible + .sessions__label {
+  outline: 3px solid var(--color-sapphire);
+  outline-offset: 3px;
+}
+
+/* Hover: the hovered thumb comes forward, the rest drop back */
+.sessions__label:hover img {
+  filter: grayscale(0) brightness(1);
+}
+
+.sessions__thumbs:has(.sessions__label:hover)
+  .sessions__thumb:not(:hover)
+  .sessions__label {
+  transform: translateY(6px);
+}
+
+.sessions__thumbs:has(.sessions__label:hover)
+  .sessions__thumb:not(:hover)
+  .sessions__label
+  img {
+  filter: grayscale(1) brightness(0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sessions__frame,
+  .sessions__label,
+  .sessions__label img {
+    transition: none;
+  }
+
+  .sessions__thumbs:has(.sessions__label:hover)
+    .sessions__thumb:not(:hover)
+    .sessions__label {
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Matches the source photos' 4:5, so they fill edge to edge with no bars */
+  .sessions__stage {
+    aspect-ratio: 4 / 5;
+  }
+
+  .sessions__thumbs {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* ---- Testimonials sub-section ---- */

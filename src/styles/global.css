@@ -12,6 +12,21 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-height);
+  /* Hands scrollbars, form controls and other UA chrome the dark palette */
+  color-scheme: dark;
+  accent-color: var(--gold);
+}
+
+/* Browser surfaces carry the world too, rather than defaulting to Chrome blue */
+::selection {
+  background: var(--gold);
+  color: #0b0b0c;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--gold);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -95,12 +110,47 @@ button {
   padding-block: var(--space-2xl);
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--size-mono-label);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  font-weight: 600;
+/* Section mark: a bumper-plate ring on a loaded bar, drawn in gold. This is
+   the world's signature geometry and it replaces the tiny-caps label that
+   used to sit above every heading. */
+.section-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: var(--space-md);
+}
+
+/* the plate */
+.section-mark::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 5px solid var(--gold);
+}
+
+/* the bar it's loaded on */
+.section-mark::after {
+  content: "";
+  height: 3px;
+  width: 52px;
+  background: var(--gold);
+}
+
+/* Centred compositions (hero) balance the bar on both sides of the plate */
+.section-mark--center {
+  justify-content: center;
+}
+
+.section-mark--center::before {
+  order: 2;
+}
+
+.section-mark--center::after {
+  order: 1;
+  box-shadow: 84px 0 0 var(--gold);
+  width: 32px;
 }
 
 .visually-hidden {

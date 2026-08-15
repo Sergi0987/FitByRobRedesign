@@ -1,48 +1,51 @@
+/* Centered editorial hero over a full-bleed photo ground.
+   Content is placed with CSS Grid line-based placement; the photo sits
+   behind it as a full-bleed layer. */
+
 .hero {
   position: relative;
-  min-height: min(94vh, 940px);
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: var(--space-lg);
   align-items: center;
+  justify-items: center;
+  min-height: min(calc(100vh - var(--nav-height)), 900px);
+  /* Navbar is sticky and takes flow space, so no nav-height offset here */
+  padding: var(--space-xl) var(--container-pad);
   background: var(--color-ink);
   color: var(--color-text-on-dark);
   overflow: hidden;
-  padding-block: var(--space-2xl);
+  text-align: center;
 }
 
-/* ---- Full-bleed atmospheric photo ground ---- */
+/* ---- Full-bleed photo ground ---- */
 .hero__bg {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
 
-.hero__bg-img {
+.hero__photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 70% 28%; /* hold Rob (right of frame) in view */
-  filter: grayscale(0.25) contrast(1.06) brightness(0.82) saturate(0.92);
-  transform-origin: 65% 40%;
-  animation: hero-zoom 22s ease-in-out infinite alternate;
+  object-position: 52% 22%;
+  filter: grayscale(0.22) contrast(1.06) brightness(0.78) saturate(0.92);
+  transform-origin: 62% 40%;
+  animation: hero-zoom 24s ease-in-out infinite alternate;
 }
 
-/* Dark-to-gold scrim: opaque near-black on the left for legible type, a warm
-   gold glow behind the subject on the right, grounding fade to black at the
-   bottom into the stats bar, and a top fade for the navbar. */
+/* Deep centre veil so the headline reads at full strength, a warm gold
+   bloom off-centre, and fades top and bottom into the nav and stats bar. */
 .hero__scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(58% 54% at 79% 44%, rgba(217, 165, 33, 0.17), transparent 62%),
-    linear-gradient(
-      100deg,
-      #0b0b0c 0%,
-      rgba(11, 11, 12, 0.88) 32%,
-      rgba(11, 11, 12, 0.46) 60%,
-      rgba(11, 11, 12, 0.74) 100%
-    ),
-    linear-gradient(to top, #0b0b0c 3%, transparent 46%),
-    linear-gradient(to bottom, rgba(11, 11, 12, 0.78) 0%, transparent 20%);
+    radial-gradient(78% 62% at 50% 50%, rgba(11, 11, 12, 0.82), rgba(11, 11, 12, 0.34) 72%, transparent 100%),
+    radial-gradient(52% 46% at 78% 30%, rgba(217, 165, 33, 0.2), transparent 70%),
+    linear-gradient(to bottom, rgba(11, 11, 12, 0.86) 0%, transparent 26%),
+    linear-gradient(to top, #0b0b0c 2%, rgba(11, 11, 12, 0.4) 30%, transparent 55%);
 }
 
 @keyframes hero-zoom {
@@ -54,53 +57,35 @@
   }
 }
 
-/* ---- Copy over the photo ---- */
-.hero__inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-}
-
-.hero__copy {
-  max-width: 60ch;
-}
-
-.hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--gold-hi);
-  margin-bottom: var(--space-md);
-}
-
-.hero__eyebrow::before {
-  content: "";
-  width: 40px;
-  height: 2px;
-  background: var(--gold);
-}
-
+/* ---- Row 2: the statement ---- */
 .hero__headline {
-  font-size: var(--size-display-xl);
-  max-width: 16ch;
-  text-shadow: 0 2px 34px rgba(0, 0, 0, 0.55);
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 2;
+  align-self: center;
+  margin: 0;
+  max-width: none;
+  font-size: clamp(2.4rem, 6.2vw, 5.6rem);
+  line-height: 0.94;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55), 0 8px 60px rgba(0, 0, 0, 0.75);
 }
 
-.hero__subheadline {
-  font-size: var(--size-body-lg);
-  color: var(--color-text-on-dark);
-  opacity: 0.86;
-  max-width: 44ch;
-  margin-top: var(--space-md);
-  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6);
+/* One statement per line */
+.hero__headline-line {
+  display: block;
 }
 
+/* ---- Row 3: actions ---- */
 .hero__cta-group {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--space-md);
-  margin-top: var(--space-lg);
 }
 
 .hero__cta {
@@ -108,23 +93,17 @@
 }
 
 /* ---- Entrance ---- */
-.hero__eyebrow,
 .hero__headline,
-.hero__subheadline,
 .hero__cta-group {
   animation: hero-fade-up 0.9s var(--ease-standard) both;
 }
 
 .hero__headline {
-  animation-delay: 0.08s;
-}
-
-.hero__subheadline {
-  animation-delay: 0.2s;
+  animation-delay: 0.12s;
 }
 
 .hero__cta-group {
-  animation-delay: 0.32s;
+  animation-delay: 0.28s;
 }
 
 @keyframes hero-fade-up {
@@ -139,22 +118,25 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__eyebrow,
   .hero__headline,
-  .hero__subheadline,
   .hero__cta-group,
-  .hero__bg-img {
+  .hero__photo {
     animation: none;
   }
 }
 
 @media (max-width: 900px) {
   .hero {
-    min-height: min(88vh, 760px);
+    min-height: min(calc(92vh - var(--nav-height)), 720px);
   }
 
-  .hero__bg-img {
-    object-position: 66% 24%;
+  .hero__photo {
+    object-position: 62% 20%;
+  }
+
+  .hero__headline {
+    max-width: 14ch;
+    font-size: clamp(2.4rem, 12vw, 4.6rem);
   }
 }
 
@@ -162,5 +144,6 @@
   .hero__cta-group {
     flex-direction: column;
     align-items: stretch;
+    width: 100%;
   }
 }
