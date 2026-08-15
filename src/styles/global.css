@@ -138,20 +138,6 @@ button {
   background: var(--gold);
 }
 
-/* Centred compositions (hero) balance the bar on both sides of the plate */
-.section-mark--center {
-  justify-content: center;
-}
-
-.section-mark--center::before {
-  order: 2;
-}
-
-.section-mark--center::after {
-  order: 1;
-  box-shadow: 84px 0 0 var(--gold);
-  width: 32px;
-}
 
 .visually-hidden {
   position: absolute;

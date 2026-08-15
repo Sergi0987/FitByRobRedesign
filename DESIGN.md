@@ -92,6 +92,8 @@ A personal-training site rendered as the competition gym floor itself. Near-blac
 
 Mode is **Persuade**: a long-scroll landing page whose job is an inquiry-form submission or a Kahunas online-coaching signup.
 
+> **Provenance note.** The direction contract in `index.html` still carries its original seed key (`e66101a5`), but its FIRST VIEWPORT block was **amended after the build** to describe the centred, full-bleed hero the client approved — the original block specified a left-dominant headline with the photo framed hard-right. The contract therefore no longer functions as an independent check on the hero. Everything else in it is original.
+
 ## Colors
 
 Strategy: **committed** — a near-black field carries the whole surface, and one gold does every job that matters.
